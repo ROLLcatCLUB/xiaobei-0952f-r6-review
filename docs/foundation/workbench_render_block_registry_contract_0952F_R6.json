@@ -1,0 +1,220 @@
+{
+  "contract_id": "workbench_render_block_registry_contract_0952F_R6",
+  "stage_id": "0952F_R6_WORKBENCH_RENDER_BLOCK_REGISTRY_CONTRACT",
+  "schema_version": "workbench_render_block_registry_contract.v1",
+  "contract_status": "READY_FOR_REVIEW",
+  "final_status": "CONTRACT_PASS",
+  "recommended_next_stage": "0952F_R7_WORKBENCH_RENDER_BLOCK_REGISTRY_READONLY_APPLY",
+  "positioning": {
+    "kind": "contract_bridge",
+    "description": "Reconnect existing 073E0 workspace blocks and 070D2 safe render blocks to the current Workbench card_updates/runtime_state pipeline.",
+    "not_ui_refactor": true,
+    "not_runtime_apply": true
+  },
+  "required_source_review": [
+    "frontend/workbench/index.html",
+    "frontend/workbench/workbench_dynamic_cards_v1.js",
+    "frontend/workbench/workbench_agent_runtime_client_v1.js",
+    "frontend/workbench/workbench_preview_viewmodel_adapter_070G.js",
+    "backend/xiaobei_ai/workbench_agent_runtime.py",
+    "docs/foundation/workspace_block_contract_073E0.md",
+    "docs/frontend_experience/workbench_markdown_renderer_v2_contract_070D2.md",
+    "docs/audit/existing_workbench_runtime_product_decision_gate_0952F_R5_report.md"
+  ],
+  "inherits_from": {
+    "073E0": {
+      "path": "docs/foundation/workspace_block_contract_073E0.md",
+      "rules": [
+        "controlled workspace composition",
+        "agent raw markup disallowed",
+        "draft actions only",
+        "teacher confirmation required",
+        "formal actions locked false"
+      ]
+    },
+    "070D2": {
+      "path": "docs/frontend_experience/workbench_markdown_renderer_v2_contract_070D2.md",
+      "rules": [
+        "markdown to parsed_ir to safe_render_blocks",
+        "heading paragraph list table alignment",
+        "no raw html execution surface",
+        "teacher copy and issue capture derived from structured content"
+      ]
+    },
+    "0952F_R5": {
+      "path": "docs/audit/existing_workbench_runtime_product_decision_gate_0952F_R5_report.md",
+      "rules": [
+        "existing card interaction evidence only",
+        "provider_request_observed false",
+        "not true write or provider approval"
+      ]
+    }
+  },
+  "runtime_capability_bridge": {
+    "current": {
+      "can_render_card_updates": true,
+      "can_render_field_question_state": true,
+      "single_input_only": true
+    },
+    "future_additive": {
+      "can_render_blocks": true,
+      "render_block_contract": "workbench_render_block_registry_0952F_R6",
+      "render_block_registry_version": "render_block_registry.v1"
+    },
+    "fallback_rule": "If can_render_blocks is absent, card_updates remains the compatible output path."
+  },
+  "render_blocks_shape": {
+    "required_top_level_field": "render_blocks",
+    "schema_version": "workbench_render_blocks.v1",
+    "target": "right_workspace",
+    "mode": "readonly_preview",
+    "required_fields": [
+      "schema_version",
+      "source_contract",
+      "target",
+      "mode",
+      "blocks",
+      "compatibility",
+      "safety"
+    ],
+    "compatibility": {
+      "card_updates_preserved": true,
+      "legacy_card_allowed": true,
+      "card_grid_allowed": true
+    }
+  },
+  "allowed_block_types": [
+    "heading",
+    "paragraph",
+    "markdown",
+    "list",
+    "table",
+    "evidence",
+    "review_gate",
+    "action_bar",
+    "legacy_card",
+    "card_grid",
+    "debug"
+  ],
+  "required_block_fields": [
+    "block_id",
+    "type",
+    "status",
+    "teacher_confirmation_required",
+    "actions",
+    "source",
+    "warnings"
+  ],
+  "frontend_registry_contract": {
+    "registry_name": "blockRendererRegistry",
+    "entrypoints": [
+      "renderBlock(block, context)",
+      "renderBlocks(render_blocks, target=componentGrid)"
+    ],
+    "responsibilities": [
+      "Use safe DOM creation or existing safe message renderer paths.",
+      "Do not assign agent-provided raw HTML to innerHTML.",
+      "Preserve ensureCard behavior for legacy_card and card_grid.",
+      "Keep componentGrid as mount target until a later UI contract changes it.",
+      "Treat unknown blocks as non-executable debug information.",
+      "Keep action_bar clicks as log events only."
+    ]
+  },
+  "compatibility_rules": {
+    "card_updates_to_legacy_card": {
+      "source": "card_updates[]",
+      "target_type": "legacy_card",
+      "block_id_format": "legacy_card:<card_id>",
+      "may_use_existing_functions": [
+        "cardHtmlFromUpdate(update)",
+        "ensureCard(cardId, html, options)"
+      ],
+      "teacher_confirmation_required": true
+    },
+    "card_updates_to_card_grid": {
+      "source": "related card_updates[] or 0952F cards",
+      "target_type": "card_grid",
+      "block_id_format": "card_grid:<group_id>",
+      "purpose": "compatibility container, not a new authority layer"
+    }
+  },
+  "action_bar_policy": {
+    "allowed_action_types": [
+      "accept",
+      "refine",
+      "ask_followup",
+      "regenerate",
+      "lock",
+      "unlock",
+      "reject",
+      "restore",
+      "fill_context",
+      "defer",
+      "mark_pending"
+    ],
+    "effect": "append action_event_log or dry-run append_action_events only",
+    "must_not": [
+      "database_write",
+      "feishu_write",
+      "provider_call",
+      "formal_scoring",
+      "formal_export",
+      "deploy",
+      "memory_write",
+      "activate_candidate_as_runtime"
+    ]
+  },
+  "agent_output_ban": [
+    "raw_html",
+    "html",
+    "unsafe_html",
+    "script",
+    "style",
+    "iframe",
+    "svg",
+    "onload",
+    "onclick",
+    "javascript:",
+    "custom_css",
+    "custom_js",
+    "endpoint_config",
+    "provider_config",
+    "api_key",
+    "secret",
+    "token",
+    "database_write",
+    "feishu_write",
+    "formal_scoring",
+    "formal_export",
+    "deploy"
+  ],
+  "safety_boundaries": {
+    "frontend_runtime_modified": false,
+    "backend_runtime_modified": false,
+    "endpoint_created": false,
+    "provider_called": false,
+    "memory_read": false,
+    "memory_write": false,
+    "feishu_write": false,
+    "formal_scoring": false,
+    "formal_export": false,
+    "server_deploy": false,
+    "student_data_processed": false,
+    "candidate_block_auto_active_runtime": false
+  },
+  "next_stage_constraints": {
+    "stage": "0952F_R7_WORKBENCH_RENDER_BLOCK_REGISTRY_READONLY_APPLY",
+    "readonly_apply_only": true,
+    "smoke_required": true,
+    "forbidden_direct_next_steps": [
+      "true_runtime",
+      "provider",
+      "memory",
+      "Feishu",
+      "scoring",
+      "export",
+      "deploy"
+    ]
+  }
+}
+

@@ -1,0 +1,35 @@
+{
+  "stage_id": "0952F_R6_WORKBENCH_RENDER_BLOCK_REGISTRY_CONTRACT",
+  "package_id": "workbench_render_block_registry_contract_0952F_R6",
+  "created_at": "2026-06-06T00:00:00+08:00",
+  "final_status": "CONTRACT_PASS",
+  "recommended_next_stage": "0952F_R7_WORKBENCH_RENDER_BLOCK_REGISTRY_READONLY_APPLY",
+  "zip_path": "docs/audit_packages/workbench_render_block_registry_contract_0952F_R6.zip",
+  "zip_entries": [
+    "docs/audit/workbench_render_block_registry_contract_0952F_R6_report.md",
+    "docs/audit_packages/workbench_render_block_registry_contract_0952F_R6_manifest.json",
+    "docs/foundation/workbench_render_block_registry_contract_0952F_R6.json",
+    "docs/foundation/workbench_render_block_registry_contract_0952F_R6.md",
+    "scripts/validate_workbench_render_block_registry_contract_0952F_R6.py"
+  ],
+  "boundary": {
+    "frontend_runtime_modified": false,
+    "backend_runtime_modified": false,
+    "endpoint_created": false,
+    "provider_called": false,
+    "memory_read": false,
+    "memory_write": false,
+    "feishu_write": false,
+    "formal_scoring": false,
+    "formal_export": false,
+    "server_deploy": false,
+    "student_data_processed": false,
+    "candidate_block_auto_active_runtime": false
+  },
+  "validator": {
+    "path": "scripts/validate_workbench_render_block_registry_contract_0952F_R6.py",
+    "expected_output": "ALL_0952F_R6_WORKBENCH_RENDER_BLOCK_REGISTRY_CONTRACT_CHECKS_OK",
+    "supports_no_arg": true,
+    "supports_root_arg": true
+  }
+}

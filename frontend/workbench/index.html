@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>小备工作台 v1.5.3</title>
+<style>
+:root{--ink:#203833;--muted:#6d817b;--paper:#fffdf8;--line:#dbe7df;--teal:#16846f;--teal-2:#20a48b;--blue:#4b8aa3;--sand:#f1d795;--amber:#d58b2a;--deep:#173c35;--mint:#edf6f1;--cream:#fff2d4;--shadow:0 24px 70px rgba(32,56,51,.12);--shadow-card:0 18px 45px rgba(32,56,51,.08);--shadow-soft:0 8px 22px rgba(32,56,51,.05);--shadow-btn:0 12px 28px rgba(22,132,111,.22);--radius:22px;--radius-lg:28px;--font-suite:"Source Han Serif SC","Noto Serif SC","PingFang SC","Microsoft YaHei",serif}
+*{box-sizing:border-box}html{font-size:14px;height:100%;overflow:hidden}body{height:100%;margin:0;overflow:hidden;font-family:var(--font-suite);color:var(--ink);background:radial-gradient(circle at 12% 8%,rgba(241,215,149,.35),transparent 28%),radial-gradient(circle at 88% 14%,rgba(80,157,139,.16),transparent 32%),linear-gradient(135deg,#f7f8f1 0%,#edf5ef 48%,#f8f2df 100%)}button,input,textarea,select{font:inherit}.app{height:100vh;min-height:0;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;padding:12px}.topbar{display:grid;grid-template-columns:minmax(250px,auto) minmax(0,1fr) auto;align-items:center;gap:16px;min-height:58px;padding:10px 14px;border:1px solid rgba(255,255,255,.72);border-radius:24px;background:rgba(255,253,248,.72);box-shadow:0 18px 44px rgba(32,56,51,.08);backdrop-filter:blur(16px);z-index:5}.brand{display:flex;align-items:center;gap:12px;min-width:0}.mark{display:grid;place-items:center;width:38px;height:38px;border-radius:14px;background:linear-gradient(135deg,var(--teal),#88bd80);color:#fff;font-weight:900;box-shadow:0 14px 28px rgba(22,132,111,.24);flex:0 0 auto}.brand strong{display:block;color:#163b35;font-size:15px;font-weight:900;line-height:1.2}.brand small{display:block;color:var(--muted);font-size:11.5px;line-height:1.4}.global-nav{display:flex;align-items:center;justify-content:center;gap:4px;min-width:0}.nav-label{color:var(--muted);font-size:12px;font-weight:900;margin-right:4px;white-space:nowrap}.nav-tab{border:0;border-bottom:2px solid transparent;background:transparent;color:#36524c;padding:7px 8px;font-size:12.5px;font-weight:900;cursor:pointer;white-space:nowrap;transition:.18s}.nav-tab:hover{color:var(--teal);background:rgba(22,132,111,.06);border-radius:10px}.nav-tab.active{color:var(--teal);border-bottom-color:var(--teal)}.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}.chip{display:inline-flex;align-items:center;min-height:32px;padding:7px 12px;border-radius:999px;border:1px solid rgba(213,139,42,.24);background:rgba(255,242,212,.82);color:#8b5b19;font-size:11.5px;font-weight:900;white-space:nowrap}.help-btn,.stage-help-btn{appearance:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:999px;border:1px solid rgba(22,132,111,.18);background:radial-gradient(circle at 35% 25%,rgba(255,255,255,.95),rgba(237,246,241,.72));color:var(--teal);font-weight:900;box-shadow:0 8px 18px rgba(32,56,51,.08);cursor:pointer}.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;padding:8px 14px;border-radius:999px;border:1px solid rgba(22,132,111,.22);background:#fff;color:var(--teal);font-size:12.5px;font-weight:900;cursor:pointer;transition:all .2s;text-decoration:none;white-space:nowrap}.btn:hover{background:#edf6f1;border-color:var(--teal);transform:translateY(-1px)}.btn.primary{border-color:transparent;background:linear-gradient(135deg,var(--teal),var(--teal-2));color:#fff;box-shadow:var(--shadow-btn)}.btn.ai{background:rgba(22,132,111,.08);color:var(--teal);border-color:rgba(22,132,111,.2)}.btn.ghost{background:rgba(255,253,248,.72)}.workbench{display:grid;grid-template-columns:330px minmax(0,1fr);gap:14px;min-height:0;overflow:hidden;transition:grid-template-columns .22s}.app.agent-collapsed .workbench{grid-template-columns:56px minmax(0,1fr)}.chat-panel,.stage{border:1px solid rgba(22,132,111,.15);border-radius:var(--radius-lg);background:rgba(255,253,248,.86);box-shadow:var(--shadow-card);backdrop-filter:blur(14px);min-width:0;overflow:hidden;height:100%;min-height:0}.chat-panel{display:grid;grid-template-rows:auto auto minmax(0,1fr)}.app.agent-collapsed .chat-panel{display:block;cursor:pointer}.collapse-tab{display:none;height:100%;align-items:center;justify-content:center;padding:14px 0;color:#fff;background:linear-gradient(180deg,#183e37,#0f332d);font-weight:900;letter-spacing:.08em;writing-mode:vertical-rl;text-orientation:mixed}.app.agent-collapsed .collapse-tab{display:flex}.app.agent-collapsed .chat-head,.app.agent-collapsed .chat-status,.app.agent-collapsed .chat-stream{display:none}.chat-head{padding:12px 14px;min-height:54px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:linear-gradient(135deg,#fffdf8,#eff4e4)}.chat-head b{color:#163b35;font-size:18px}.toggle-agent{border:1px solid rgba(22,132,111,.2);background:#fff;color:var(--teal);border-radius:999px;padding:6px 10px;font-size:12px;font-weight:900;cursor:pointer}.chat-status{padding:9px 12px;border-bottom:1px solid rgba(22,132,111,.1);background:rgba(255,253,248,.72)}.context-line{color:#365951;font-size:12.5px;font-weight:800;line-height:1.5}.context-line strong{color:#163b35}.chat-stream{padding:14px;display:grid;gap:12px;overflow:auto;background:linear-gradient(135deg,rgba(255,255,255,.44),transparent),repeating-linear-gradient(135deg,rgba(22,132,111,.028) 0 1px,transparent 1px 14px)}.msg{display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px;max-width:100%;animation:rise .26s ease both}.msg.teacher{grid-template-columns:minmax(0,1fr);justify-items:end}.avatar{display:grid;place-items:center;width:34px;height:34px;border-radius:13px;background:linear-gradient(135deg,var(--teal),#88bd80);color:#fff;font-weight:900;font-size:12px;box-shadow:0 8px 18px rgba(22,132,111,.18)}.bubble-wrap{display:grid;gap:6px;min-width:0}.speaker{font-size:11px;color:var(--muted);font-weight:900}.bubble{width:fit-content;max-width:min(720px,100%);padding:11px 13px;border-radius:18px;border:1px solid rgba(22,132,111,.13);background:#fff;color:#2e5a53;font-size:13px;line-height:1.65;box-shadow:0 4px 10px rgba(32,56,51,.05);overflow-wrap:anywhere}.msg.teacher .bubble{background:linear-gradient(135deg,#e5f7f1,#eaf6f2);border-color:rgba(22,132,111,.2)}.inline-card{margin-top:6px;width:min(100%,720px);border:1px solid rgba(22,132,111,.14);border-radius:18px;background:linear-gradient(160deg,rgba(245,255,250,.97),rgba(255,252,244,.96));box-shadow:0 8px 20px rgba(32,56,51,.06);padding:12px}.inline-card h4{margin:0 0 8px;color:#163b35;font-size:13.5px}.inline-card ul{margin:0;padding-left:18px;color:#365951;font-size:12.5px;line-height:1.7}.inline-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}.inline-actions button{border:1px solid rgba(22,132,111,.18);background:#fff;border-radius:999px;color:#1c6257;font-size:12px;font-weight:900;padding:6px 10px;cursor:pointer}.inline-actions button:first-child{background:linear-gradient(135deg,var(--teal),var(--teal-2));color:#fff;border-color:transparent}.stage{display:grid;grid-template-rows:auto minmax(0,1fr)}.stage-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 16px;border-bottom:1px solid var(--line);background:rgba(255,253,248,.72)}.stage-head h2{margin:0;color:#163b35;font-size:18px;font-weight:500}.stage-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.component-grid{padding:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start;overflow:auto;min-height:0;overscroll-behavior:contain;scrollbar-gutter:stable}.component{border:1px solid rgba(22,132,111,.15);border-radius:var(--radius);background:rgba(255,253,248,.9);box-shadow:var(--shadow-soft);padding:14px;min-width:0;transition:.2s;animation:rise .28s ease both}.component:hover{border-color:rgba(22,132,111,.28);box-shadow:0 18px 45px rgba(32,56,51,.1);transform:translateY(-1px)}.component.featured{grid-column:1/-1;border-color:rgba(22,132,111,.34);background:linear-gradient(160deg,rgba(245,255,250,.98),rgba(255,252,244,.96))}.component.collapsed-extra{display:none}.show-extra .component.collapsed-extra{display:block}.component-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:9px}.component h3{margin:3px 0 0;color:#163b35;font-size:15px;font-weight:900;line-height:1.35}.component p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.65}.pill{display:inline-flex;align-items:center;min-height:22px;padding:4px 10px;border-radius:999px;background:#edf6f1;color:var(--teal);border:1px solid rgba(22,132,111,.18);font-size:11px;font-weight:900;white-space:nowrap}.pill.warn,.pill.wait{background:#fff2d4;color:#8b5b19;border-color:rgba(213,139,42,.25)}.pill.blue{background:#edf3f7;color:var(--blue);border-color:rgba(75,138,163,.22)}.pill.off{background:#f0f0ec;color:var(--muted);border-color:var(--line)}.list{display:grid;gap:8px;margin:12px 0 0}.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 10px;border:1px solid rgba(22,132,111,.12);border-radius:16px;background:#fff}.row strong{display:block;color:#163b35;font-size:13px}.row small{color:var(--muted);font-size:11.5px;line-height:1.5}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.box{border:1px solid rgba(22,132,111,.14);border-radius:18px;background:#fffef9;padding:13px}.box.candidate{border-color:rgba(213,139,42,.25);background:linear-gradient(135deg,rgba(255,251,236,.97),rgba(255,253,248,.97))}.box strong{display:block;margin-bottom:6px;color:#163b35;font-size:13px}.component-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.progress{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.step{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border-radius:999px;border:1px solid rgba(22,132,111,.16);background:#fff;color:#31584f;font-size:12px;font-weight:800}.step.active{background:#183e37;color:#fff;border-color:#183e37}.contract{margin:12px 0 0;max-height:240px;overflow:auto;border:1px solid rgba(22,132,111,.14);border-radius:18px;background:#fffef9;padding:14px;color:#25463f;font:12px/1.55 "Cascadia Mono","Consolas",monospace}.resource-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}.resource{padding:12px;border:1px solid var(--line);border-radius:16px;background:#fff}.resource strong{display:block;color:#163b35;font-size:13px;margin-bottom:5px}.extra-toggle{grid-column:1/-1;display:flex;justify-content:center;padding:4px 0}.composer{border:1px solid rgba(255,255,255,.72);border-radius:24px;background:rgba(255,253,248,.86);box-shadow:0 18px 44px rgba(32,56,51,.08);backdrop-filter:blur(16px);padding:10px;z-index:5}.compose-box{border:1px solid rgba(22,132,111,.18);border-radius:20px;background:#fffdf8;box-shadow:0 6px 18px rgba(32,56,51,.06);overflow:hidden}.composer textarea{display:block;width:100%;min-height:44px;max-height:112px;resize:vertical;border:0;background:transparent;color:var(--ink);outline:0;padding:13px 14px 4px;font-size:13px;line-height:1.5}.upload-strip{display:flex;gap:7px;flex-wrap:wrap;padding:0 12px 8px}.file-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:999px;border:1px solid rgba(22,132,111,.16);background:#f7fbf8;color:#31584f;font-size:11.5px;font-weight:800}.file-chip button{border:0;background:transparent;color:var(--muted);cursor:pointer}.quick-prompt-row{display:flex;gap:7px;flex-wrap:wrap;padding:0 12px 9px}.quick-prompt{border:1px solid rgba(22,132,111,.16);background:#fff;border-radius:999px;color:#1c6257;font-size:12px;font-weight:800;padding:6px 10px;cursor:pointer}.compose-bottom{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 9px 9px 10px;border-top:1px solid rgba(22,132,111,.1);background:linear-gradient(90deg,rgba(237,246,241,.7),rgba(255,253,248,.9))}.compose-left,.compose-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.upload-btn,.send-icon-btn{display:grid;place-items:center;border:1px solid rgba(22,132,111,.2);border-radius:14px;background:#fff;color:var(--teal);font-weight:900;cursor:pointer}.upload-btn{width:34px;height:34px;font-size:20px}.send-icon-btn{width:38px;height:34px;border-color:transparent;background:linear-gradient(135deg,var(--teal),var(--teal-2));color:#fff;box-shadow:0 6px 14px rgba(22,132,111,.24)}.settings-panel{display:none;border-top:1px solid rgba(22,132,111,.1);padding:9px 10px;background:rgba(247,251,248,.75)}.settings-panel.show{display:flex;flex-wrap:wrap;gap:8px}.mode-switch{display:flex;gap:4px;padding:3px;border:1px solid rgba(22,132,111,.18);border-radius:999px;background:#fff}.mode-switch button{border:0;border-radius:999px;background:transparent;color:#31584f;font-size:12px;font-weight:900;padding:6px 9px;cursor:pointer}.mode-switch button.active{background:linear-gradient(135deg,var(--teal),var(--teal-2));color:#fff}.select-pill{display:flex;align-items:center;gap:5px;border:1px solid rgba(22,132,111,.18);border-radius:999px;background:#fff;color:#31584f;padding:5px 9px;font-size:12px;font-weight:900}.select-pill span{color:var(--teal)}.select-pill select{border:0;background:transparent;color:#31584f;font-weight:900;outline:0;font-size:12px}.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(20,43,38,.28);z-index:20}.modal.show{display:flex}.help-card{width:min(760px,100%);max-height:82vh;overflow:auto;border:1px solid rgba(255,255,255,.76);border-radius:28px;background:rgba(255,253,248,.96);box-shadow:var(--shadow);padding:22px}.help-card h2{margin:0 0 12px;color:#163b35;font-size:22px;font-weight:500}.help-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.help-sec{border:1px solid rgba(22,132,111,.13);border-radius:18px;background:#fff;padding:14px}.help-sec h3{margin:0 0 8px;color:var(--teal);font-size:14px}.help-sec p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.65}.modal-actions{display:flex;justify-content:flex-end;margin-top:14px}.toast{position:fixed;right:24px;bottom:24px;max-width:360px;padding:14px 18px;border-radius:18px;background:#173c35;color:#fff;box-shadow:var(--shadow);opacity:0;transform:translateY(12px);pointer-events:none;transition:.22s;font-weight:700;font-size:14px;z-index:1000}.toast.show{opacity:1;transform:none}@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(max-width:1180px){.topbar{grid-template-columns:1fr}.global-nav{justify-content:flex-start;overflow:auto}.workbench{grid-template-columns:310px minmax(0,1fr)}.component-grid{grid-template-columns:1fr}.resource-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){html,body{overflow:auto;height:auto}.app{height:auto;min-height:100vh;overflow:visible}.workbench,.app.agent-collapsed .workbench{grid-template-columns:1fr}.chat-panel,.stage{height:auto;min-height:auto}.component-grid{overflow:visible}.chat-stream{max-height:330px}.resource-grid,.two,.help-grid{grid-template-columns:1fr}.composer{position:sticky;bottom:10px}.compose-bottom{align-items:flex-start;flex-direction:column}.compose-right{align-self:flex-end}}
+.debug-only{display:none!important}body.debug-mode .debug-only{display:block!important}</style>
+<style id="064D5-agent-input-cleanup">
+  .upload-strip:empty,
+  .quick-prompt-row:empty {
+    display: none !important;
+    padding: 0 !important;
+  }
+</style>
+<link rel="stylesheet" href="./workbench_compact_card_layout_v1.css" />
+<link rel="stylesheet" href="./workbench_compact_review_layout_v1.css" />
+<link rel="stylesheet" href="./workbench_chat_avatar_v2.css" />
+<link rel="stylesheet" href="./workbench_user_system_v1.css" />
+<link rel="stylesheet" href="./workbench_real_ai_status_v1.css" />
+<link rel="stylesheet" href="./workbench_session_manager_v1.css" />
+<link rel="stylesheet" href="./workbench_thinking_animation_v1.css" />
+<link rel="stylesheet" href="./workbench_markdown_output_v1.css" />
+<link rel="stylesheet" href="./workbench_focus_agent_action_063B.css" />
+<link rel="stylesheet" href="./workbench_run_trace_panel_069C.css" />
+<link rel="stylesheet" href="./workbench_context_stage_collapse_069D.css" />
+<link rel="stylesheet" href="./workbench_runtime_preview_bridge_069E.css" />
+<link rel="stylesheet" href="./workbench_runtime_preview_smoke_069F.css" />
+<script>
+const __xiaobeiStoredAiMode = window.localStorage && window.localStorage.getItem("xiaobei_ai_mode");
+window.XIAOBEI_WORKBENCH_AI_MODE = ["preview", "local_preview"].includes(__xiaobeiStoredAiMode) ? "preview" : "real_candidate";
+if (window.localStorage && __xiaobeiStoredAiMode !== "preview" && __xiaobeiStoredAiMode !== "local_preview") {
+  window.localStorage.setItem("xiaobei_ai_mode", "real_candidate");
+}
+window.XIAOBEI_ENABLE_REAL_CANDIDATE_MODE = function(){
+  if (window.localStorage) window.localStorage.setItem("xiaobei_ai_mode", "real_candidate");
+  window.XIAOBEI_WORKBENCH_AI_MODE = "real_candidate";
+  return "real candidate mode enabled";
+};
+window.XIAOBEI_DISABLE_REAL_CANDIDATE_MODE = function(){
+  if (window.localStorage) window.localStorage.setItem("xiaobei_ai_mode", "preview");
+  window.XIAOBEI_WORKBENCH_AI_MODE = "preview";
+  return "preview mode enabled";
+};
+</script>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="topbar"><div class="brand"><div class="mark">备</div><div><strong>小备工作台</strong><small>智绘教育 · B 方案 AI 主角预览</small></div></div><div class="current-doc-summary" aria-label="当前备课内容"><div class="current-doc-title-row"><h1>《足球微缩模型》</h1><span>四年级 · 美术 · 大单元概要</span><em>备课中</em><em>结果待确认</em></div><nav class="global-nav current-doc-tabs" aria-label="小备能力"><button class="nav-tab active" data-open="docs">教案文档</button><button class="nav-tab" data-open="package">学生任务单</button><button class="nav-tab" data-open="evaluation">评价量规</button><button class="nav-tab" data-open="resources">课件提纲</button></nav></div><div class="top-actions"><span class="chip">等待备课任务</span><button class="help-btn" id="helpBtn">?</button><button class="btn ghost">预览</button><button class="btn primary">成果包预览</button></div></header>
+  <main class="workbench">
+    <section class="chat-panel"><button class="collapse-tab" id="expandAgent">小备</button><div class="chat-head"><div class="xb-head-identity"><div class="xb-head-avatar"><img src="assets/assistant-roles/xiaobei-avatar-20260504.png" alt="小备头像"></div><div class="xb-head-copy"><div class="xb-name-row"><b>小备</b><span class="xb-live-pill">在线</span></div><small>美术备课助理</small><em>当前：足球微缩模型概要待确认</em></div></div><div class="xb-head-actions"><button class="xb-head-action" type="button" title="新开会话" data-xb-new-session>+</button><div class="xb-head-session-slot" aria-label="备课会话"><div class="wb-session-manager" aria-label="备课会话管理"></div></div><button class="toggle-agent xb-head-action" id="collapseAgent" title="收起">←</button></div></div><section class="chat-status has-session-manager" aria-label="备课会话"></section><section class="ai-stage-nav" id="aiStageNav" data-stage-nav-panel="069D" data-expanded="false" data-auto-attention="false" aria-label="小备阶段导航"><button class="ai-stage-toggle" type="button" data-stage-nav-toggle>阶段导航</button><div class="ai-stage-mini" data-stage-nav-mini><span class="stage-step active"><span class="step-dot"></span><span class="step-label">等待任务</span></span></div></section><section class="xb-run-trace-panel" id="xbRunTracePanel" data-run-trace-panel="069C" aria-label="小备执行轨迹" hidden></section><section class="xb-preview-smoke-panel debug-only" data-preview-smoke-panel="069F" data-smoke-active="false" aria-label="Preview smoke demo" hidden><div class="xb-preview-smoke-head"><strong>Preview Smoke</strong><span>仅用于检查前端映射，不会保存、不会写回、不会导出。</span></div><p>当前为 preview smoke demo · 不写入飞书 · 不写入数据库 · 不写入知识库 · 不启用正式评分 · 不真实导出 · 不接实时流式输出</p><div class="xb-preview-smoke-actions"><button type="button" data-preview-smoke-fixture="preview_ready">预览复核</button><button type="button" data-preview-smoke-fixture="blocked">安全阻断</button><button type="button" data-preview-smoke-fixture="needs_question">关键追问</button><button type="button" data-preview-smoke-fixture="needs_revision">候选返修</button><button type="button" data-preview-smoke-fixture="unsafe_true_flags">不安全标记</button></div><output data-preview-smoke-output="069F"></output></section><div class="chat-stream" id="chatStream"><div class="msg xb"><div class="avatar">小备</div><div class="bubble-wrap"><span class="speaker">小备</span><div class="bubble">你可以从左侧告诉我想备哪一课、哪个单元，或先问某个年级有哪些课题。我会先生成结果预览，确认前不会进入最终成果包。</div><div class="inline-card" data-context-actions-panel="069D" data-expanded="false" data-visible-count="1"><h4>现在可以开始</h4><ul><li>说出年级和课题，我先搭结果框架。</li><li>如果要做学期规划，我会先排课务日程表，再生成工作计划预览。</li></ul><div class="inline-actions"><button data-focus="semesterSchedule" data-fill="我要做学期规划">学期课务安排</button><button data-fill="我要备四年级的创艺节大单元课程，名字叫足球微缩模型">开始一个大单元</button></div></div></div></div></div></section>
+    <div class="resize-handle" id="resizeHandle" title="拖拽调整小备和文档区宽度，双击收起小备"><div class="resize-handle-grip"><span></span><span></span><span></span></div></div><section class="stage doc-workspace"><div class="stage-head doc-workspace-head"><div><h2 id="stageTitle">足球微缩模型 · 大单元概要</h2><p class="doc-workspace-meta">四年级 · 美术 · 大单元预览 · 待老师确认</p></div><div class="stage-actions"><a class="btn ghost" href="./demo_v0_teacher_surface_0950B_R1.html" title="只读演示，不会正式生成、写飞书、评分或写入记忆。" aria-label="Demo v0：业务能力预览。只读演示，不会正式生成、写飞书、评分或写入记忆。">Demo v0：业务能力预览</a><button class="stage-help-btn" id="stageHelpBtn">?</button><button class="btn ai" id="toggleExtraBtn">查看更多工作卡</button></div></div><div class="component-grid doc-scroll" id="componentGrid">
+      <article class="component featured doc-section status-warn result-first-section" data-card="candidate"><div class="section-head result-head"><div class="section-head-left"><div class="section-icon warn">!</div><div><div class="section-num">大单元概要</div><div class="section-title">足球微缩模型 · 大单元概要</div></div></div><div class="prep-map-inline" data-prep-map="070B2" aria-label="横向备课地图"><span class="prep-map-step done" data-status="done"><strong>任务理解</strong><em>已完成</em></span><span class="prep-map-step current" data-status="current"><strong>大单元概要</strong><em>进行中</em></span><span class="prep-map-step pending" data-status="pending"><strong>课时拆解</strong><em>待处理</em></span><span class="prep-map-step pending" data-status="pending"><strong>学习证据</strong><em>待处理</em></span><span class="prep-map-step pending" data-status="pending"><strong>评价建议</strong><em>待处理</em></span><span class="prep-map-step pending" data-status="pending"><strong>成果包预览</strong><em>待处理</em></span></div><div class="section-head-right"><span class="pill pill-warn">待老师确认</span></div></div><div class="section-divider"></div><div class="section-body result-body"><p class="result-lead">足球微缩模型大单元概要，含大观念、基本问题、三课时安排与评价建议。</p><div class="result-summary-grid"><div class="result-summary-item"><span>单元主题</span><strong>以足球微缩模型为载体，探索空间缩放与细节表现。</strong></div><div class="result-summary-item"><span>大观念</span><strong>艺术创作可以通过观察、缩放、取舍和细节再现，把真实场景转化为有情境的视觉表达。</strong></div><div class="result-summary-item"><span>基本问题</span><strong>如何让足球场景按比例缩小后仍保持关键特征？怎样用有限材料表现丰富的视觉效果？</strong></div><div class="result-summary-item"><span>表现性任务</span><strong>设计并制作一件足球主题微缩场景作品，呈现构思、材料选择、制作过程与最终说明。</strong></div><div class="result-summary-item"><span>三课时安排</span><strong>第1课时观察与构思；第2课时制作与完善；第3课时展示与交流。</strong></div><div class="result-summary-item"><span>学习证据</span><strong>设计草图、材料清单、制作过程记录、最终作品与表达说明。</strong></div><div class="result-summary-item"><span>评价建议</span><strong>围绕构思完整度、比例关系、结构稳定、细节表现与表达说明做预览评价。</strong></div></div><div class="section-callout result-actions"><span>下一步</span><button class="btn primary" data-fill="进入课时部分，先拆第1课时、第2课时、第3课时的课时组件">进入课时拆解</button><button class="btn ai" data-fill="我想修改大观念/基本问题/三课时安排中的一个字段">继续完善结果</button><button class="btn ghost" data-fill="帮我检查足球微缩模型大单元的课时容量">检查课时分配</button></div></div></article>
+      <article class="component doc-section status-done" data-card="packageCheck"><div class="section-head"><div class="section-head-left"><div class="section-icon done">✓</div><div><div class="section-num">PACKAGE</div><div class="section-title">教学包状态</div></div></div><div class="section-head-right"><span class="pill pill-done">预览检查</span><button class="btn btn-ai btn-sm" data-open="package">查看教学包</button></div></div><div class="section-divider"></div><div class="section-body"><div class="section-text"><p><strong>教师阅读版：</strong>已进入预览。</p><p><strong>学生任务单：</strong>等待大单元概要确认后生成同步建议。</p><p><strong>课堂使用：</strong>当前只做备课预览，暂不进入课堂连接。</p></div></div></article>
+      <div class="extra-toggle"><button class="btn ai" id="toggleExtraBtn2">展开其他材料</button></div>
+      <article class="component collapsed-extra" data-card="impact"><div class="component-head"><div><span class="pill warn">当前检查</span><h3>可能影响</h3></div></div><p>大单元概要确认后，会影响三课时拆解、学生任务单和评价证据建议。</p><div class="component-actions"><button class="btn ai" data-fill="帮我检查足球微缩模型大单元的课时容量">检查课时容量</button><button class="btn ai" data-fill="根据足球微缩模型大单元补充学习证据">补充学习证据</button></div></article>
+      <article class="component collapsed-extra" data-card="resources"><div class="component-head"><div><span class="pill blue">资源卡片</span><h3>资源候选</h3></div><button class="btn ai" data-fill="根据当前课题整理资源清单">整理资源清单</button></div><div class="resource-grid"><div class="resource"><strong>作品参考</strong><p>等待当前课题确认后再推荐。</p></div><div class="resource"><strong>材料建议</strong><p>可根据课题和年级生成。</p></div><div class="resource"><strong>表达支架</strong><p>可生成学生任务单建议。</p></div></div></article>
+      <article class="component collapsed-extra debug-only" data-card="contract"><div class="component-head"><div><span class="pill off">调试信息</span><h3>调试模式可见</h3></div></div><p>普通老师不需要查看这一项。管理员调试时可查看候选内容和应用连接状态。</p><pre class="contract">{`n  "候选内容": "待老师确认后才进入最终成果包",`n  "应用连接状态": "暂不进入课堂使用"`n}</pre></article>
+    </div><div class="doc-footer"><span class="doc-footer-note">预览内容确认前不进入最终成果包</span><div class="doc-footer-actions"><button class="btn ai" data-fill="帮我检查整份教案的时间分配">检查时间分配</button><button class="btn ghost" data-open="download">导出预览</button><button class="btn primary" data-open="package">成果包预览</button></div></div></section>
+  </main>
+  <section class="composer"><div class="compose-box"><textarea id="composer" aria-label="小备主输入框" placeholder="告诉小备你想做什么……"></textarea><div class="upload-strip" id="uploadStrip"></div><div class="compose-bottom"><div class="compose-left"><button class="upload-btn" id="uploadBtn" title="投入材料">+</button><button class="btn ghost" id="settingsBtn">更多设置</button></div><div class="compose-right"><button class="send-icon-btn" id="sendBtn">↑</button></div></div><div class="settings-panel" id="settingsPanel"><div class="mode-switch"><button class="active" data-mode="自由聊">自由聊</button><button data-mode="快速备课">快速备课</button><button data-mode="精良备课">精良备课</button></div><label class="select-pill"><span>小备</span><select id="agentRuntime"><option>快速小备</option><option>深度小备</option></select></label></div></div></section>
+  <div class="modal" id="helpModal"><div class="help-card"><h2>当前工作台说明</h2><div class="help-grid"><section class="help-sec"><h3>普通说明</h3><p>小备会根据你的需求打开不同卡片。你只需要确认、修改和预览。</p></section><section class="help-sec"><h3>默认简洁</h3><p>首屏只显示三个关键卡片。查看更多工作卡需要时再展开。</p></section><section class="help-sec"><h3>高级信息</h3><p>候选字段、高级信息、连接开关等技术信息默认隐藏。</p></section><section class="help-sec"><h3>安全边界</h3><p>当前只做备课预览，不进入课堂发布、外部写入或正式评价，也不进入额外创作工具。</p></section></div><div class="modal-actions"><button class="btn primary" id="closeHelp">知道了</button></div></div></div><div class="toast" id="toast">已交给小备处理</div>
+</div>
+<script src="./workbench_markdown_renderer_v1.js"></script>
+<script src="./workbench_markdown_engine_adapter_070H.js"></script>
+<script src="./workbench_message_renderer_v1.js"></script>
+<script>
+const app=document.getElementById('app'),composer=document.getElementById('composer'),toast=document.getElementById('toast'),stream=document.getElementById('chatStream'),help=document.getElementById('helpModal'),uploadStrip=document.getElementById('uploadStrip'),grid=document.getElementById('componentGrid');
+function showToast(t){toast.textContent=t;toast.classList.add('show');clearTimeout(window.__toast);window.__toast=setTimeout(()=>toast.classList.remove('show'),1800)}
+function focusComposer(t){if(t)composer.value=t;composer.focus();showToast('已回到底部输入区')}
+function focusCard(n){if(window.XIAOBEI_FOCUS_WORKSPACE_V1&&window.XIAOBEI_FOCUS_WORKSPACE_V1.setFocusTask)window.XIAOBEI_FOCUS_WORKSPACE_V1.setFocusTask(n);const c=document.querySelector(`[data-card="${n}"]`)||document.querySelector('[data-card="focusWorkspace"]');if(!c)return;if(c.classList.contains('collapsed-extra')){grid.classList.add('show-extra')}const visible=document.querySelector('[data-card="focusWorkspace"]')||c;visible.scrollIntoView({behavior:'smooth',block:'center'});visible.style.outline='3px solid rgba(22,132,111,.22)';setTimeout(()=>visible.style.outline='',1200)}
+function renderWorkbenchMessage(role,content_format,content){const r=window.XIAOBEI_MESSAGE_RENDERER_V1;if(r&&typeof r.renderMessage==='function')return r.renderMessage({role,content_format,content});const html=String(content||'').replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s])).replace(/\r?\n/g,'<br>');return{html,role,content_format:'plain_text',warnings:['message_renderer_missing_fallback_plain_text']}}
+function rememberWorkbenchMessage(node,role,content_format,content){node.dataset.xbMessageRole=role;node.dataset.xbContentFormat=content_format;node.dataset.xbMessageContent=String(content||'')}
+function appendTeacher(t){const m=document.createElement('div');m.className='msg teacher';const content=t||'继续处理当前组件';const result=renderWorkbenchMessage('teacher','plain_text',content);rememberWorkbenchMessage(m,'teacher','plain_text',content);m.innerHTML=`<div class="bubble-wrap"><span class="speaker">老师</span><div class="bubble">${result.html}</div></div>`;stream.appendChild(m);stream.scrollTop=stream.scrollHeight}
+function appendXiaobei(t){const m=document.createElement('div');m.className='msg xb';const content=String(t||'');const result=renderWorkbenchMessage('assistant','safe_markdown',content);rememberWorkbenchMessage(m,'assistant','safe_markdown',content);m.innerHTML=`<div class="avatar">小备</div><div class="bubble-wrap"><span class="speaker">小备</span><div class="bubble"><div class="wb-message-text">${result.html}</div></div></div>`;stream.appendChild(m);stream.scrollTop=stream.scrollHeight}
+document.addEventListener('click',e=>{const newSession=e.target.closest('[data-xb-new-session]');if(newSession){if(window.XiaobeiWorkbenchSessionManagerV1&&window.XiaobeiWorkbenchSessionManagerV1.createSession){window.XiaobeiWorkbenchSessionManagerV1.createSession();showToast('已新开备课会话')}return}const fill=e.target.closest('[data-fill]');if(fill)focusComposer(fill.dataset.fill);const focus=e.target.closest('[data-focus]');if(focus)focusCard(focus.dataset.focus);const open=e.target.closest('[data-open]');if(open){document.querySelectorAll('.nav-tab').forEach(n=>n.classList.toggle('active',n===open));const map={planning:'semesterSchedule',lesson:'candidate',resources:'resources',evaluation:'impact',package:'packageCheck',docs:'tasks',download:'packageCheck'};focusCard(map[open.dataset.open]||'tasks');const menu=document.getElementById('capabilityMenu');if(menu)menu.open=false;focusComposer('打开'+open.textContent.trim()+'相关组件')}const remove=e.target.closest('[data-remove-file]');if(remove){remove.parentElement.remove();showToast('已从资料中移除')}});
+document.getElementById('sendBtn').addEventListener('click',()=>{if(window.XIAOBEI_MOCK_AGENT_ROUTER_V1)return;const t=composer.value.trim();appendTeacher(t);composer.value='';appendXiaobei('**小备发送脚本还在加载：**\n\n- 请稍后再试。\n- 发送入口会保持在左侧聊天栏。');showToast('小备收到')});
+document.getElementById('collapseAgent').addEventListener('click',()=>app.classList.add('agent-collapsed'));document.getElementById('expandAgent').addEventListener('click',()=>app.classList.remove('agent-collapsed'));
+(()=>{
+const handle=document.getElementById('resizeHandle'),wb=document.querySelector('.workbench'),panel=document.querySelector('.chat-panel');
+if(!handle||!wb||!panel)return;
+const MIN_LEFT=320,MIN_STAGE=426,DEFAULT_RATIO=.36;
+let dragging=false,startX=0,startW=0;
+const clamp=(v,min,max)=>Math.min(Math.max(v,min),max);
+const availableWidth=()=>Math.max(1,wb.getBoundingClientRect().width);
+const normalizeRatio=ratio=>{
+  const width=availableWidth();
+  const min=MIN_LEFT/width;
+  const max=Math.max(min,1-MIN_STAGE/width);
+  return clamp(Number.isFinite(ratio)?ratio:DEFAULT_RATIO,min,max);
+};
+const setRatio=ratio=>wb.style.setProperty('--xb-agent-ratio',(normalizeRatio(ratio)*100).toFixed(3)+'%');
+handle.addEventListener('pointerdown',e=>{
+  if(app.classList.contains('agent-collapsed'))return;
+  dragging=true;
+  startX=e.clientX;
+  startW=panel.getBoundingClientRect().width;
+  handle.classList.add('dragging');
+  handle.setPointerCapture&&handle.setPointerCapture(e.pointerId);
+  document.body.style.cursor='col-resize';
+  document.body.style.userSelect='none';
+  e.preventDefault();
+});
+handle.addEventListener('pointermove',e=>{
+  if(!dragging)return;
+  const width=availableWidth();
+  const leftWidth=clamp(startW+e.clientX-startX,MIN_LEFT,Math.max(MIN_LEFT,width-MIN_STAGE));
+  setRatio(leftWidth/availableWidth());
+});
+const stop=e=>{
+  if(!dragging)return;
+  dragging=false;
+  handle.classList.remove('dragging');
+  if(e&&handle.releasePointerCapture)try{handle.releasePointerCapture(e.pointerId)}catch(_){}
+  document.body.style.cursor='';
+  document.body.style.userSelect='';
+};
+handle.addEventListener('pointerup',stop);
+handle.addEventListener('pointercancel',stop);
+handle.addEventListener('dblclick',()=>app.classList.add('agent-collapsed'));
+})();
+document.getElementById('helpBtn').addEventListener('click',()=>help.classList.add('show'));document.getElementById('stageHelpBtn').addEventListener('click',()=>help.classList.add('show'));document.getElementById('closeHelp').addEventListener('click',()=>help.classList.remove('show'));help.addEventListener('click',e=>{if(e.target===help)help.classList.remove('show')});
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('active',x===b));showToast('已切换到'+b.dataset.mode)}));
+document.getElementById('uploadBtn').addEventListener('click',()=>{const chip=document.createElement('span');chip.className='file-chip';chip.innerHTML='新资料 <button data-remove-file>×</button>';uploadStrip.appendChild(chip);showToast('资料已加入本次备课')});
+document.getElementById('settingsBtn').addEventListener('click',()=>document.getElementById('settingsPanel').classList.toggle('show'));
+document.getElementById('toggleExtraBtn').addEventListener('click',()=>{grid.classList.toggle('show-extra');showToast(grid.classList.contains('show-extra')?'已展开其他组件':'已收起其他组件')});
+document.getElementById('toggleExtraBtn2').addEventListener('click',()=>{grid.classList.add('show-extra');showToast('已展开其他组件')});
+</script>
+<script src="./workbench_layout_mode_v1.js"></script>
+<script src="./workbench_left_chat_layout_v1.js"></script>
+<script src="./workbench_session_storage_v1.js"></script>
+<script src="./workbench_dynamic_cards_v1.js"></script>
+<script src="./workbench_official_field_cards_v1.js"></script>
+<script src="./workbench_official_field_question_flow_v1.js"></script>
+<script src="./workbench_context_resolver_v1.js"></script>
+<script src="./workbench_intent_router_v1.js"></script>
+<script src="./workbench_api_client_v1.js"></script>
+<script src="./workbench_agent_runtime_client_v1.js"></script>
+<script src="./workbench_real_ai_status_v1.js"></script>
+<script src="./workbench_mock_agent_router_v1.js"></script>  <script src="./workbench_candidate_decision_v1.js"></script>
+  <script src="./workbench_issue_capture_v1.js"></script>
+
+  <script src="./workbench_preview_sync_v1.js"></script>
+
+  <script src="./workbench_package_gate_v1.js"></script>
+
+  <script src="./workbench_docx_preview_links_v1.js"></script>
+  <script src="./workbench_ui_mode_switch_v1.js"></script>
+  <script src="./workbench_view_model_adapter_069B.js"></script>
+  <script src="./workbench_viewmodel_adapter_069B.js"></script>
+  <script src="./workbench_viewmodel_smoke_069B.js"></script>
+  <script src="./workbench_run_trace_panel_069C.js"></script>
+  <script src="./workbench_context_stage_collapse_069D.js"></script>
+  <script src="./workbench_runtime_preview_bridge_069E.js"></script>
+  <script src="./workbench_runtime_preview_smoke_069F.js"></script>
+
+  <script src="./workbench_package_preview_v1.js"></script>
+
+  <script src="./workbench_export_record_dry_run_v1.js"></script>
+
+<script src="./workbench_export_confirm_v1.js"></script>
+<script src="./workbench_semester_schedule_planning_v1.js"></script>
+<script src="./workbench_focus_workspace_v1.js"></script>
+<script src="../feishu-real-data-v1.js"></script>
+<script src="./workbench_user_system_v1.js"></script>
+<script src="./workbench_session_manager_v1.js"></script>
+<script src="./workbench_chat_avatar_v2.js"></script>
+<script src="./workbench_preview_viewmodel_adapter_070G.js"></script>
+<script src="./workbench_preview_viewmodel_smoke_070G.js"></script>
+<!-- 0952F_R1 prototype existing workbench runtime injection start -->
+<script src="./fixtures/agent_output_existing_workbench_fixture_0952F_R1.js"></script>
+<script src="./fixtures/provider_candidate_patch_0952G_R1.js"></script>
+<script src="./agent_output_to_existing_workbench_adapter_0952F_R1.js"></script>
+<!-- 0952F_R1 prototype existing workbench runtime injection end -->
+
+</body>
+</html>
+<style id="056B6-chat-card-slim-fix">
+  /* Slim Xiaobei left chat: no large recommendation cards in the narrow chat rail. */
+  .chat-stream {
+    gap: 10px !important;
+    padding: 12px !important;
+  }
+  .msg {
+    gap: 7px !important;
+  }
+  .avatar {
+    width: 30px !important;
+    height: 30px !important;
+    border-radius: 11px !important;
+    font-size: 11px !important;
+  }
+  .bubble {
+    padding: 10px 12px !important;
+    font-size: 12.5px !important;
+    line-height: 1.62 !important;
+    border-radius: 16px !important;
+  }
+  .inline-card {
+    margin-top: 4px !important;
+    padding: 8px 9px !important;
+    border-radius: 14px !important;
+    background: rgba(247,251,248,.86) !important;
+    box-shadow: none !important;
+  }
+  .inline-card h4,
+  .inline-card ul {
+    display: none !important;
+  }
+  .inline-actions {
+    margin-top: 0 !important;
+    gap: 6px !important;
+  }
+  .inline-actions button {
+    padding: 5px 8px !important;
+    font-size: 11.5px !important;
+    border-radius: 999px !important;
+    background: #fff !important;
+    color: #1c6257 !important;
+    border: 1px solid rgba(22,132,111,.16) !important;
+  }
+  .inline-actions button:first-child {
+    background: rgba(22,132,111,.08) !important;
+    color: var(--teal) !important;
+    border-color: rgba(22,132,111,.2) !important;
+  }
+.debug-only{display:none!important}body.debug-mode .debug-only{display:block!important}</style>
+<style id="056B6-left-chat-compact-final">
+  /* Final left-rail fix: no huge empty chat canvas. Xiaobei rail is a compact current conversation summary. */
+  .chat-panel {
+    grid-template-rows: auto auto minmax(0, 1fr) auto !important;
+  }
+  .chat-stream {
+    align-content: start !important;
+    align-items: start !important;
+    grid-auto-rows: max-content !important;
+    gap: 8px !important;
+    padding: 12px !important;
+    background:
+      linear-gradient(135deg, rgba(255,255,255,.34), transparent),
+      repeating-linear-gradient(135deg, rgba(22,132,111,.018) 0 1px, transparent 1px 14px) !important;
+    min-height: 0 !important;
+  }
+  .msg {
+    width: 100% !important;
+    max-width: 100% !important;
+    align-self: start !important;
+    margin: 0 !important;
+  }
+  .msg.xb {
+    grid-template-columns: 28px minmax(0, 1fr) !important;
+  }
+  .msg.teacher {
+    justify-items: end !important;
+  }
+  .avatar {
+    width: 28px !important;
+    height: 28px !important;
+    border-radius: 10px !important;
+    font-size: 10px !important;
+  }
+  .bubble-wrap {
+    width: 100% !important;
+    gap: 4px !important;
+  }
+  .bubble {
+    width: auto !important;
+    max-width: 100% !important;
+    padding: 9px 11px !important;
+    border-radius: 15px !important;
+    font-size: 12.3px !important;
+    line-height: 1.6 !important;
+  }
+  .msg.teacher .bubble {
+    max-width: 86% !important;
+  }
+  .inline-card {
+    width: auto !important;
+    max-width: 100% !important;
+    margin-top: 2px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  .inline-card h4,
+  .inline-card ul {
+    display: none !important;
+  }
+  .inline-actions {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 5px !important;
+    margin-top: 0 !important;
+  }
+  .inline-actions button {
+    padding: 4px 8px !important;
+    min-height: 24px !important;
+    font-size: 11px !important;
+    box-shadow: none !important;
+  }
+  .chat-status {
+    padding: 8px 12px !important;
+  }
+  .composer.xb-left-composer {
+    align-self: end !important;
+  }
+  .context-line {
+    font-size: 12px !important;
+  }
+.debug-only{display:none!important}body.debug-mode .debug-only{display:block!important}</style>
+<style id="069A-visual-shell-v1-4-5">
+  @import url("./workbench_visual_shell_v1_4_5.css");
+</style>
+<style id="070A-doc-ai-visual-bridge">
+  @import url("./workbench_visual_bridge_doc_ai_070A.css");
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
